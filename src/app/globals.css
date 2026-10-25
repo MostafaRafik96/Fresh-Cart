@@ -127,4 +127,20 @@
   html {
     @apply font-sans;
   }
+   .swiper-pagination-bullet-active {
+    background: white !important;
+    width: 32px !important;
+    height: 12px !important;
+    border-radius: 250px !important ;
+  }
+  .swiper-button-next,.swiper-button-prev{
+    background-color: white !important;
+    opacity: 90% !important;
+   color:#00C950 !important;
+   width: 48px !important;
+   height: 48px !important;
+   padding: 10px ;
+
+    border-radius: 50% !important;
+  }
 }

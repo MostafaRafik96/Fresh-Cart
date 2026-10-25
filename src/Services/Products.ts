@@ -1,5 +1,5 @@
 
-import { AllBrands, Category, categoryType, productType } from "@/Types/Products.Types";
+import { AllBrands, AllSubCategories, Category, categoryType, productType } from "@/Types/Products.Types";
 
 
 
@@ -12,7 +12,7 @@ export async function getAllProducts(): Promise<productType[] | null> {
       },
     );
     const finalResp = await resp.json();
-    console.log("Products finalResp", finalResp.data);
+    //console.log("Products finalResp", finalResp.data);
 
     return finalResp.data;
   } catch (error) {
@@ -43,7 +43,7 @@ export async function getAllCategories(): Promise<categoryType[] | null> {
       `https://ecommerce.routemisr.com/api/v1/categories`,
     );
     const finalRes = await res.json();
-    console.log("finalRes from categories", finalRes.data);
+  //  console.log("finalRes from categories", finalRes.data);
     return finalRes.data;
   } catch (error) {
     console.log("error from categories ", error);

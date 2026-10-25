@@ -21,6 +21,7 @@ export async function useServerSignUp(
       "https://ecommerce.routemisr.com/api/v1/auth/signup",
       signUpFormInfo,
     );
+    console.log("resp from server is ", resp);
     const myCookies = await cookies();
     myCookies.set("Account signup token", resp.data.token, {
       httpOnly: true,
@@ -28,7 +29,7 @@ export async function useServerSignUp(
       sameSite: "strict",
       expires: new Date(Date.now() + 60 * 60 * 24 * 1000),
     });
-    return resp.data;
+   return resp.data;
   } catch (error: unknown) {
     if (isAxiosError<signUpErrorType>(error) && error.response?.data) {
       return error.response.data;
@@ -46,9 +47,9 @@ export async function ServerSignIn(
       "https://ecommerce.routemisr.com/api/v1/auth/signin",
       signInFormInfo,
     );
-    console.log("resp from sign in fetch", resp);
+    console.log("resp from sign itn fetch", resp);
     const myCookies = await cookies();
-
+    console.log("adas", resp.data.token);
     myCookies.set("Account signIN token", resp.data.token, {
       httpOnly: true,
       secure: true,
@@ -58,7 +59,11 @@ export async function ServerSignIn(
 
     return {
       status: resp.status,
-      ...resp.data,
+      message: resp.data.message,
+
+      token: resp.data.token,
+      user: resp.data.user,
+      //  ...resp.data,
     };
   } catch (error) {
     if (axios.isAxiosError<signUpErrorType>(error)) {
@@ -69,7 +74,9 @@ export async function ServerSignIn(
   }
 }
 
-export async function forgetPasswordServer(userEmail: userEmailType): Promise<forgetPassowrdResponseType> {
+export async function forgetPasswordServer(
+  userEmail: userEmailType,
+): Promise<forgetPassowrdResponseType> {
   try {
     const resp = await axios.post(
       "https://ecommerce.routemisr.com/api/v1/auth/forgotPasswords",

@@ -46,7 +46,7 @@ export default async function AllCategories() {
               {/* Image Container */}
               <div className="h-20 w-20  relative overflow-hidden bg-green-100/40 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-[#096]-200 transition">
               
-                <Image    className=' object-cover' src={item.image}   fill   alt={item.name}     />
+                <Image    className=' object-cover' src={item.image}  sizes="300px"   fill   alt={item.name}     />
               </div>
 
               {/* Text Label */}

@@ -1,12 +1,10 @@
 
 import { getAllProducts } from '@/Services/Products'
-import Link from 'next/link'
 import React from 'react'
 
 import { FaBoxOpen } from 'react-icons/fa'
 
 import Categoriesnav from '../_components/Categoriesnav'
-import Image from 'next/image'
 import Products from '../_components/Products'
 
 export default async function page() {
@@ -48,14 +46,8 @@ export default async function page() {
   </div>  
 
 
- {/*   */}
-            <section className='    '>
-     
-
-              
-
-
-            </section>
+ 
+          
 
 
 

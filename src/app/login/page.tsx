@@ -18,6 +18,7 @@ import { Input } from '@/components/ui/input'
 import { postSignIn } from '@/Services/Auth'
 import { useRouter } from 'next/navigation'
 import { toast } from 'react-toastify'
+import {signIn} from "next-auth/react"
 export default function page() {
 
  const router= useRouter()
@@ -44,21 +45,41 @@ export default function page() {
 
  async function handelSignIn(signInFormInfo:logInSchemaType){
   console.log("signInValues",signInFormInfo)
-  const resp=await postSignIn(signInFormInfo)
-  console.log("resp of postsign in in pag.tsx",resp)
+const resp=await   signIn("credentials",{ 
+   email: signInFormInfo.email,
+    password: signInFormInfo.password,
+      redirect: false,
+    })
 
-if(resp.message==="success"){
-toast.success(resp.message)
-setTimeout(() => {
-  router.push("/")
+    console.log("resp from signIn fun",resp)
+if (resp?.ok && !resp.error) {
+    toast.success("Login Successfully");
+    router.push("/");
+  } else {
+    toast.error("incorrect email or password");
+  }
+
   
-}, 3000);
 
-}
+//  const resp=await postSignIn(signInFormInfo)
+//  console.log("resp of postsign in in pag.tsx",resp)
+//  console.log("signInFormInfo",signInFormInfo)
 
-else {
-  toast.error(resp.message)
-}
+// const tosignin= await signIn("credentials",{ ...signInFormInfo,redirect:false})
+// console.log("tosignin",tosignin)
+
+// if(resp.message==="success"){
+// toast.success(resp.message)
+// setTimeout(() => {
+//   router.push("/")
+  
+// }, 3000);
+
+// }
+
+// else {
+//   toast.error(resp.message)
+// }
 
 
 

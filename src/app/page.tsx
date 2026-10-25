@@ -18,7 +18,7 @@ export default async function page() {
 
   const product= await getAllProducts()
 const listOfImages=[sliderImage.src,sliderImage.src]
-console.log("listOfImages",listOfImages)
+//console.log("listOfImages",listOfImages)
 
 const AllCategorieslazyLoading= lazy (()=> import ('./_components/AllCategories'))
  

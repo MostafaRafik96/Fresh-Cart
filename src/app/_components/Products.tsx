@@ -35,6 +35,7 @@ export default function Products({ product }: productTypeProps) {
     alt={product.title} 
     fill 
     className="object-cover  "
+    sizes="300px"
   />
 
   {/* Discount Badge */}
