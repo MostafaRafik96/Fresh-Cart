@@ -26,7 +26,6 @@ export default function Categoriesnav({
   title,
   disc,
   icon,
-
 }: Props) {
   return (
     <section className={`${bgLinear} relative overflow-hidden`}>
@@ -46,18 +45,15 @@ export default function Categoriesnav({
           <BreadcrumbList className="text-sm font-medium">
             <BreadcrumbItem>
               <BreadcrumbLink
-              
-                className="text-white/70 transition-colors hover:text-white"
-              >
+         className="text-white/70 transition-colors hover:text-white"  >
                 <Link href="/">Home</Link>
               </BreadcrumbLink>
             </BreadcrumbItem>
-        
 
             <BreadcrumbSeparator className="text-white/40" />
 
             <BreadcrumbItem>
-              <BreadcrumbPage className="max-w-40 truncate text-white text-sm font-medium">
+              <BreadcrumbPage className="max-w-40 truncate text-sm font-medium text-white">
                 {field}
               </BreadcrumbPage>
             </BreadcrumbItem>

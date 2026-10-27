@@ -19,11 +19,11 @@ import ProductTabs from '@/app/_components/ProductTabs';
 
 
 export default async function page( { params }:ParamsProps) {
-  console.log("props from dynamic routing", params)
+//  console.log("props from dynamic routing", params)
   const myParams = await params
-  console.log("myParams ", myParams)
+ // console.log("myParams ", myParams)
   const product = await getSpecificProduct(myParams.id)
-  console.log("product is a", product)
+//  console.log("product is a", product)
 
   let discounted = 0;
   if (product?.priceAfterDiscount) {

@@ -4,6 +4,8 @@ import "./globals.css";
 import Navbar from "./_components/Navbar";
 import Footer from "./_components/Footer";
 import ToastProvider from "@/toast.provider";
+import { SessionProvider } from "next-auth/react";
+import MySessionProvider from "./_Providers/MySessionProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,6 +44,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable}  ${exo.variable}    font-Exo   antialiased`}
     >
    <body className={`${exo.className} min-h-full`}>
+    
+ <MySessionProvider>
       
       <Navbar/>
        
@@ -52,8 +56,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     
     </ToastProvider>
         <Footer/>
-        
-     
+        </MySessionProvider>
+    
         </body>
 
         

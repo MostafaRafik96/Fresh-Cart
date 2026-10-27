@@ -45,6 +45,11 @@ export default function page() {
 
  async function handelSignIn(signInFormInfo:logInSchemaType){
   console.log("signInValues",signInFormInfo)
+
+  const responsePostSignIn=await postSignIn(signInFormInfo)
+  console.log("resp of postsign in in pag.tsx",responsePostSignIn )
+  //console.log("resp of postsign in in pag.tsx",resppostSignIn.message )
+
 const resp=await   signIn("credentials",{ 
    email: signInFormInfo.email,
     password: signInFormInfo.password,
@@ -53,10 +58,13 @@ const resp=await   signIn("credentials",{
 
     console.log("resp from signIn fun",resp)
 if (resp?.ok && !resp.error) {
-    toast.success("Login Successfully");
-    router.push("/");
+    toast.success(  responsePostSignIn.message);
+  setTimeout(() => {
+  router.push("/")
+  
+}, 4000);
   } else {
-    toast.error("incorrect email or password");
+    toast.error(responsePostSignIn.message);
   }
 
   
@@ -155,12 +163,6 @@ if (resp?.ok && !resp.error) {
    
 
 
-
-
-
-
-
-
  <div className='my-2'>
   
 <Controller
@@ -186,9 +188,6 @@ if (resp?.ok && !resp.error) {
 
 
             </div>
-
-
-
 
 
 
@@ -230,25 +229,20 @@ if (resp?.ok && !resp.error) {
   />
 </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-      
-
     
 
-      <button className="bg-[#16A34A] w-full h-10 rounded-lg my-4 cursor-pointer flex items-center justify-center gap-3 text-white hover:bg-[#15803D] transition">
-        <span className="font-semibold text-base">Sign In</span>
+   <button 
+        type="submit"
+        disabled={form.formState.isSubmitting}
+        className={`w-full h-10 rounded-lg my-4 flex items-center justify-center gap-3 text-white transition ${
+          form.formState.isSubmitting
+            ? 'bg-gray-400 cursor-not-allowed opacity-75'
+            : 'bg-[#16A34A] hover:bg-[#15803D] cursor-pointer'
+        }`}
+      >
+        <span className="font-semibold text-base">
+          {form.formState.isSubmitting ? 'Signing In...' : 'Sign In'}
+        </span>
       </button>
 
       <p className="border-t pt-10 border-gray-300/30 my-4 text-center">

@@ -321,11 +321,19 @@ export default function page() {
 </div>
             
 
-
-            <button className='bg-[#16A34A] w-full h-10 rounded-2xl cursor-pointer flex items-center justify-center gap-3 text-white hover:bg-[#15803D] transition'>
-              <span><IoIosPersonAdd className='w-[18.5px] h-[15.75px]' /></span>
-              <span className='font-semibold text-base'>Create My account</span>
-            </button>
+<button 
+        type="submit"
+        disabled={form.formState.isSubmitting}
+        className={`w-full h-10 rounded-lg my-4 flex items-center justify-center gap-3 text-white transition ${
+          form.formState.isSubmitting
+            ? 'bg-gray-400 cursor-not-allowed opacity-75'
+            : 'bg-[#16A34A] hover:bg-[#15803D] cursor-pointer'
+        }`}
+      >
+        <span className="font-semibold text-base">
+          {form.formState.isSubmitting ? 'Signing up  wait...' : 'Sign up'}
+        </span>
+      </button>
 
             <p className="border-t pt-10 border-gray-300/30 my-4 text-center">
               Already have an account?

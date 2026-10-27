@@ -9,13 +9,14 @@ import MySlider from './_components/MySlider'
 
 import sliderImage from "@/images/sliderPic.png"
 import { CircularProgress } from 'react-loader-spinner'
+import { getMyToken } from '@/utils/getMyToken'
 
 
 
 
 export default async function page() {
  
-
+getMyToken()
   const product= await getAllProducts()
 const listOfImages=[sliderImage.src,sliderImage.src]
 //console.log("listOfImages",listOfImages)

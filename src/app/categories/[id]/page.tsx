@@ -12,12 +12,12 @@ interface PageProps {
 
 export default async function page({ params }: PageProps) {
     const { id } = await params;
-    console.log("myParams[id]", { id });
+   // console.log("myParams[id]", { id });
 
     const allSubcategories = await getAllSubCategories();
     const CategoryById = await getCategoryById(id);
-    console.log("CategoryById ,", CategoryById);
-    console.log("getAllSubCategories ,", allSubcategories);
+  //  console.log("CategoryById ,", CategoryById);
+  //  console.log("getAllSubCategories ,", allSubcategories);
 
     return (
         <>
