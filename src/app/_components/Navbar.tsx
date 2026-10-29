@@ -44,7 +44,7 @@ export default function Navbar() {
   const isAuthenticated = status === "authenticated";
 
  const handleSignOut = () => {
-  signOut({ callbackUrl: process.env.NEXT_PUBLIC_NEXTAUTH_URL ?? "/" });
+  signOut({ callbackUrl:NEXT_PUBLIC_NEXTAUTH_URL ?? "/" });
 };
 
   return (
