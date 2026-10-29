@@ -44,7 +44,7 @@ export default function Navbar() {
   const isAuthenticated = status === "authenticated";
 
   const handleSignOut = () => {
-    signOut({ callbackUrl: SignIn ,   });
+    signOut({ callbackUrl: window.location.origin,   });
   };
 
   return (
