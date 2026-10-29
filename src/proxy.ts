@@ -1,18 +1,21 @@
 import { getToken } from "next-auth/jwt";
 import { NextRequest, NextResponse } from "next/server";
 
-export default async function middleware(req: NextRequest) {
-  const token = await getToken({ req });
+export default async function middleware(req : NextRequest) {
 
-  if (!token) {
-    const loginUrl = new URL("/login", req.url);
-    loginUrl.searchParams.set("callbackUrl", req.nextUrl.pathname);
-    return NextResponse.redirect(loginUrl);
-  }
+const jwt = await getToken({req})
 
-  return NextResponse.next();
+if(jwt == null) {
+
+return NextResponse.redirect(new URL("/login", process.env.NEXTAUTH_URL ?? req.url))
+
 }
 
-export const config = {
-  matcher: ["/products"],
-};
+return NextResponse.next()
+
+}
+
+export const config={
+    //secured paths only with token 
+    matcher:["/products"]
+}
