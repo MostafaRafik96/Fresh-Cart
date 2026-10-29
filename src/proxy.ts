@@ -9,7 +9,7 @@ console.log("jwt form middleware" , jwt);
 
 if(jwt == null) {
 
-return NextResponse.redirect("http://localhost:3000/login")
+return NextResponse.redirect("/login")
 }
 
 return NextResponse.next()
@@ -17,6 +17,6 @@ return NextResponse.next()
 }
 
 export const config={
-    //secured paths only with token
+    //secured paths only with token 
     matcher:["/products"]
 }
