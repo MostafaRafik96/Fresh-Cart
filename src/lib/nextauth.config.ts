@@ -31,7 +31,7 @@ export const nextAuthConfig: NextAuthOptions = {
             tokenFromBackEnd: data.token,
           };
         } catch (error) {
-          console.log("error from nextauth", error);
+          console.log("error from Next auth", error);
           return null;
         }
       },
