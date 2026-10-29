@@ -1,22 +1,18 @@
 import { getToken } from "next-auth/jwt";
 import { NextRequest, NextResponse } from "next/server";
 
-export default async function middleware(req : NextRequest) {
+export default async function middleware(req: NextRequest) {
+  const token = await getToken({ req });
 
-const jwt = await getToken({req})
+  if (!token) {
+    const loginUrl = new URL("/login", req.url);
+    loginUrl.searchParams.set("callbackUrl", req.nextUrl.pathname);
+    return NextResponse.redirect(loginUrl);
+  }
 
-console.log("jwt form middleware" , jwt);
-
-if(jwt == null) {
-
-return NextResponse.redirect("/login")
+  return NextResponse.next();
 }
 
-return NextResponse.next()
-
-}
-
-export const config={
-    //secured paths only with token 
-    matcher:["/products"]
-}
+export const config = {
+  matcher: ["/products"],
+};
