@@ -5,10 +5,7 @@ import React from "react";
 import { CiHeart } from "react-icons/ci";
 import { FaStar } from "react-icons/fa";
 import { LuEye, LuPlus, LuRefreshCcw } from "react-icons/lu";
-<<<<<<< HEAD
 import AddToCartBtn from "./AddToCartBtn";
-=======
->>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
 
 interface productTypeProps {
   product: productType;
@@ -133,17 +130,7 @@ export default function Products({ product }: productTypeProps) {
     </span>
   </div>
 
-<<<<<<< HEAD
  <AddToCartBtn productID={product.id}/>
-=======
-  <button
-    type="button"
-    aria-label={`Add ${product.title} to cart`}
-    className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#16A34A] text-2xl font-semibold text-white"
-  >
-    <LuPlus />
-  </button>
->>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
 </div>
             </div>
           </div>
