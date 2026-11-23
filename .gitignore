@@ -24,6 +24,10 @@
 .DS_Store
 *.pem
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
 # debug
 npm-debug.log*
 yarn-debug.log*
@@ -31,7 +35,11 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
+<<<<<<< HEAD
 
+=======
+!.env.production
+>>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
 
 # vercel
 .vercel

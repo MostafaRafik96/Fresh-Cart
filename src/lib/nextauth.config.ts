@@ -31,7 +31,11 @@ export const nextAuthConfig: NextAuthOptions = {
             tokenFromBackEnd: data.token,
           };
         } catch (error) {
+<<<<<<< HEAD
           console.log("error from nextauth", error);
+=======
+          console.log("error from Next auth", error);
+>>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
           return null;
         }
       },
@@ -53,5 +57,9 @@ export const nextAuthConfig: NextAuthOptions = {
   },
   pages: {
     signIn: "/login",
+<<<<<<< HEAD
+=======
+   
+>>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
   },
 };

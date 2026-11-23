@@ -1,6 +1,10 @@
 "use client";
 
+<<<<<<< HEAD
 
+=======
+import * as React from "react";
+>>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
 import Image from "next/image";
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
@@ -18,10 +22,13 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import logoPic from "@/images/freshcart-logo.49f1b44d.svg fill.png";
+<<<<<<< HEAD
 import { ComponentPropsWithoutRef, useContext } from "react";
 import { cartContext } from "../_Context/CartContextProvider";
 
 
+=======
+>>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
 
 const Categories: { title: string; href: string }[] = [
   { title: "All categories", href: "/categories" },
@@ -44,6 +51,7 @@ const primaryButton =
   "inline-flex cursor-pointer items-center gap-2 rounded-full bg-green-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-green-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-400 focus-visible:ring-offset-2";
 
 export default function Navbar() {
+<<<<<<< HEAD
 
          const {numberOfCartItems,setNumberOfCartItems}= useContext(cartContext)
   
@@ -53,6 +61,14 @@ export default function Navbar() {
   const handleSignOut = () => {
     signOut({ callbackUrl: "/" });
   };
+=======
+  const { data: session, status } = useSession();
+  const isAuthenticated = status === "authenticated";
+
+const handleSignOut = () => {
+  signOut({ callbackUrl: process.env.NEXT_PUBLIC_NEXTAUTH_URL ?? "/" });
+};
+>>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
 
   return (
     <>
@@ -201,6 +217,7 @@ export default function Navbar() {
             <div className="flex items-center gap-3 md:gap-4">
               <div className="flex items-center gap-1">
                 <CiHeart className="w-5 h-5" />
+<<<<<<< HEAD
                 
               </div>
 
@@ -211,6 +228,14 @@ export default function Navbar() {
 
   </span>
 </Link>
+=======
+                <span className="text-red-400">0</span>
+              </div>
+
+              <Link href="/cart" aria-label="Cart">
+                <FaShoppingCart className="w-5 h-5 text-[#6A7282]" />
+              </Link>
+>>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
 
               {isAuthenticated ? (
                 <Link href="/account" aria-label="Account">
@@ -318,7 +343,11 @@ function ListItem({
   children,
   href,
   ...props
+<<<<<<< HEAD
 }: ComponentPropsWithoutRef<"li"> & { href: string }) {
+=======
+}: React.ComponentPropsWithoutRef<"li"> & { href: string }) {
+>>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
   return (
     <li {...props}>
       <Link

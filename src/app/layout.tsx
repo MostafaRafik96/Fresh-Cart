@@ -4,9 +4,14 @@ import "./globals.css";
 import Navbar from "./_components/Navbar";
 import Footer from "./_components/Footer";
 import ToastProvider from "@/toast.provider";
+<<<<<<< HEAD
 import MySessionProvider from "./_Providers/MySessionProvider";
 import CartContextProvider from "./_Context/CartContextProvider";
 import { getUserCart } from "@/Services/Cart.Action";
+=======
+import { SessionProvider } from "next-auth/react";
+import MySessionProvider from "./_Providers/MySessionProvider";
+>>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,8 +43,12 @@ const exo = Exo({
 
 
 
+<<<<<<< HEAD
 export default  async function RootLayout({ children }: LayoutProps<"/">) {
   const userCart= await getUserCart()
+=======
+export default function RootLayout({ children }: LayoutProps<"/">) {
+>>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
   return (
     <html
       lang="en"
@@ -48,11 +57,14 @@ export default  async function RootLayout({ children }: LayoutProps<"/">) {
    <body className={`${exo.className} min-h-full`}>
     
  <MySessionProvider>
+<<<<<<< HEAD
 
   <CartContextProvider userCart={userCart}>
 
 
  
+=======
+>>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
       
       <Navbar/>
        
@@ -63,8 +75,11 @@ export default  async function RootLayout({ children }: LayoutProps<"/">) {
     
     </ToastProvider>
         <Footer/>
+<<<<<<< HEAD
 
          </CartContextProvider>
+=======
+>>>>>>> 7283a6a9ac5cbea7eae8df7bebe2503fff7ad204
         </MySessionProvider>
     
         </body>
