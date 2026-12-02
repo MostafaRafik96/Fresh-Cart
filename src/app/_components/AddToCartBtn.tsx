@@ -7,13 +7,19 @@ import { cartContext } from '../_Context/CartContextProvider'
 
 
 export default function AddToCartBtn({productID}:{productID:string}) {
- const {setNumberOfCartItems}=   useContext(cartContext)
+ const {setNumberOfCartItems,setTotalCartPrice,setCartProducts}=   useContext(cartContext)
+
+
+
     async function addToCart(){
+
      const res= await   addTooProduct(productID)
         console.log("ressdfs",res)
         if (res?.status=="success"){
           toast.success(res?.message)
           setNumberOfCartItems(res.numOfCartItems)
+         setCartProducts(res.data.products)
+         setTotalCartPrice(res.data.totalCartPrice)
 
         }
         else{

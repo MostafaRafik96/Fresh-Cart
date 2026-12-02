@@ -12,7 +12,6 @@ export interface SliderButton {
   label: string
   href?: string
   onClick?: () => void
-  /** Text color of the button, e.g. "#9333ea" (used on the primary button) */
   color?: string
 }
 

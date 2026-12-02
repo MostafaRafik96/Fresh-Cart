@@ -1,5 +1,5 @@
 import { getSpecificProduct } from '@/Services/Products'
-
+import ProductGallery from '@/app/_components/ProductGallery'
 import React from 'react'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb" 
 import { FaBolt, FaHome, FaShoppingCart, FaStar, FaShieldAlt, FaTruck, FaCheck, FaBoxOpen, FaRegStar } from 'react-icons/fa'
@@ -23,7 +23,9 @@ export default async function page( { params }:ParamsProps) {
   const myParams = await params
  // console.log("myParams ", myParams)
   const product = await getSpecificProduct(myParams.id)
-//  console.log("product is a", product)
+const gallery = [product?.imageCover, ...(product?.images ?? [])]
+  .filter((src): src is string => Boolean(src))
+  .filter((src, index, arr) => arr.indexOf(src) === index)
 
   let discounted = 0;
   if (product?.priceAfterDiscount) {
@@ -74,8 +76,7 @@ export default async function page( { params }:ParamsProps) {
         {/* Left Column: Sticky Image */}
         <div className="lg:col-span-1 border-2 shadow-lg p-2">
           <div className="sticky top-6 p-4 border rounded-lg border-[#d4d4d4] shadow-lg bg-white">
-            image
-          </div>
+ <ProductGallery images={gallery} alt={product?.title ?? 'Product image'} />          </div>
         </div>
 
         {/* Right Column: Product Details */}

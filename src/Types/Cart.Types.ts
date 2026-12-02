@@ -21,9 +21,10 @@ export  interface cartRespData{
     updatedAt:string
 }
 
-export interface CartItemType{
-    count:number,
-    price:number,
-    products:productType
+export interface CartItemType {
+  _id?: string;
+  count: number;
+  price: number;
+  product: productType;
 }
 

@@ -200,7 +200,10 @@ export default function Navbar() {
 
             <div className="flex items-center gap-3 md:gap-4">
               <div className="flex items-center gap-1">
+              
+                  <Link href="/wishlist" aria-label="wishlist" className="relative">
                 <CiHeart className="w-5 h-5" />
+                </Link>
                 
               </div>
 
